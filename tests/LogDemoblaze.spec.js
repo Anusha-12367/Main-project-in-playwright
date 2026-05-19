@@ -9,6 +9,8 @@ test('Login in with valid credentials',async({page})=>{
          const pass = validLogindata[3].password
         await loginpage.goto()
         await loginpage.login(user,pass) 
+        await expect(page).toHaveURL('https://www.demoblaze.com/')
+
 })
 test('Invalid username and validpassword',async({page})=>{
 

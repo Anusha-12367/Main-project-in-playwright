@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 export class InventoryPage{
     constructor(page){
         this.page=page
@@ -6,7 +7,9 @@ export class InventoryPage{
     }
     async add(){
         await this.cart.click()
-        this.page.once('dialog', async dialog => {
+            //handles dialog first time
+             this.page.once('dialog', async dialog => {
+            expect(dialog.message()).toContain('Product added')
             await dialog.accept()
         })
         await this.addtocart.click()

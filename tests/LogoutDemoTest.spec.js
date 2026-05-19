@@ -11,4 +11,12 @@ test('Logout with valid credentials',async({page})=>{
         await loginpage.goto()
         await loginpage.login(user,pass) 
         await logoutpage.logout()
+         // Assertion after logout
+    await expect(page.locator('#login2'))
+        .toBeVisible()
+
+    // Assertion that user label disappears
+    await expect(page.locator('#nameofuser'))
+        .not.toBeVisible()
+
 })

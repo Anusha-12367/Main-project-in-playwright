@@ -9,7 +9,9 @@ test('Signup in home screen',async({page})=>{
        const user = validLogindata[3].username
 
        const pass = validLogindata[3].password
-      
+
+        await expect(page).toHaveTitle('STORE')
+
         await signpage.signup(user,pass)
 })
 test('Signup close button test',async({page})=>{
@@ -21,5 +23,6 @@ test('Signup close button test',async({page})=>{
     await signpage.enterSignupDetails('anusha nimish','test123')
 
     await signpage.closeButton()
+        await expect(page.locator('#signInModal')).not.toBeVisible()
 
 })
